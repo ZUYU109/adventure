@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#100e0c" />
+  <title>把她找回来</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <canvas id="view"></canvas>
+
+  <div id="hud" hidden>
+    <aside id="objective">
+      <div class="obj-top">
+        <span id="obj-index">01</span>
+        <span>夜路</span>
+      </div>
+      <p id="obj-line">先去看第一张照片</p>
+      <div id="film">
+        <div class="slot"></div>
+        <div class="slot"></div>
+        <div class="slot"></div>
+      </div>
+      <div class="meter"><span id="meter-bar"></span></div>
+    </aside>
+    <p id="prompt" hidden></p>
+  </div>
+
+  <div id="look" hidden>
+    <figure>
+      <img id="look-img" alt="" />
+      <figcaption id="look-cap"></figcaption>
+    </figure>
+    <button type="button" id="look-keep">收起来</button>
+  </div>
+
+  <div id="touch" hidden>
+    <div id="pad">
+      <button type="button" data-move="y" data-sign="1" aria-label="向前">↑</button>
+      <button type="button" data-move="x" data-sign="-1" aria-label="向左">←</button>
+      <button type="button" data-move="y" data-sign="-1" aria-label="向后">↓</button>
+      <button type="button" data-move="x" data-sign="1" aria-label="向右">→</button>
+    </div>
+    <button type="button" id="btn-jump">跳</button>
+    <button type="button" id="btn-talk">对话</button>
+  </div>
+
+  <section id="title">
+    <div class="title-card">
+      <p class="kicker">夜路</p>
+      <h1>把她找回来</h1>
+      <p class="lede">街上有三张照片。看完，再走到她面前。</p>
+      <button type="button" id="play">加载模型</button>
+      <p class="keys"><span>WASD 移动</span><span>鼠标转向</span><span>Shift 跑</span><span>空格 跳</span><span>E 看照片</span></p>
+      <p class="touch-hint">方向键移动 · 按住右侧可以转向</p>
+    </div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="title-card">
+      <p class="kicker">走到了</p>
+      <h1>她留下了</h1>
+      <p class="lede">灯还亮着。她转过来，没有退后。</p>
+      <div id="end-film"></div>
+      <button type="button" id="again">再走一次</button>
+    </div>
+  </section>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
