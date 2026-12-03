@@ -291,7 +291,8 @@ addBlock(-0.85, -1.2, 1.55, 0.72, 0.85);
 addBlock(0.7, -1.2, 1.45, 1.25, 0.85);
 const keys = {};
 const virtual = { x: 0, y: 0 };
-const heldMove = { x: 0, y: 0 };
+const stick = document.querySelector("#stick");
+const knob = stick.querySelector("span");
 let yaw = 0;
 let camPitch = 0.15;
 let velX = 0;
@@ -377,11 +378,9 @@ function reset() {
   her.rotation.y = Math.PI;
   her.position.y = 0;
   for (const key of Object.keys(keys)) keys[key] = false;
-  heldMove.x = 0;
-  heldMove.y = 0;
   virtual.x = 0;
   virtual.y = 0;
-  document.querySelectorAll("#pad button").forEach((button) => button.classList.remove("held"));
+  knob.style.transform = "translate(0, 0)";
   updateObjective();
   setPrompt("", "");
   snapCamera();
@@ -501,26 +500,41 @@ function finish() {
   const dz = player.position.z - her.position.z;
   her.rotation.y = Math.atan2(-dx, -dz);
 }
-document.querySelectorAll("#pad button").forEach((button) => {
-  const axis = button.dataset.move;
-  const sign = Number(button.dataset.sign);
-  button.addEventListener("pointerdown", (event) => {
-    event.preventDefault();
-    try { button.setPointerCapture(event.pointerId); } catch (err) { /* synthetic press still moves */ }
-    heldMove[axis] = sign;
-    button.classList.add("held");
-    virtual.x = heldMove.x;
-    virtual.y = heldMove.y;
-  });
-  const release = () => {
-    if (heldMove[axis] === sign) heldMove[axis] = 0;
-    button.classList.remove("held");
-    virtual.x = heldMove.x;
-    virtual.y = heldMove.y;
-  };
-  button.addEventListener("pointerup", release);
-  button.addEventListener("pointercancel", release);
+const stickRadius = 48;
+function moveStick(clientX, clientY) {
+  const rect = stick.getBoundingClientRect();
+  const dx = clientX - (rect.left + rect.width / 2);
+  const dy = clientY - (rect.top + rect.height / 2);
+  const mag = Math.hypot(dx, dy) || 1;
+  const reach = Math.min(stickRadius, mag);
+  const nx = (dx / mag) * reach;
+  const ny = (dy / mag) * reach;
+  knob.style.transform = `translate(${nx}px, ${ny}px)`;
+  virtual.x = nx / stickRadius;
+  virtual.y = -ny / stickRadius;
+}
+function releaseStick() {
+  virtual.x = 0;
+  virtual.y = 0;
+  knob.style.transform = "translate(0, 0)";
+}
+stick.addEventListener("pointerdown", (event) => {
+  event.preventDefault();
+  try { stick.setPointerCapture(event.pointerId); } catch (err) { /* synthetic press still moves */ }
+  stick.dataset.pid = String(event.pointerId);
+  moveStick(event.clientX, event.clientY);
 });
+stick.addEventListener("pointermove", (event) => {
+  if (stick.dataset.pid !== String(event.pointerId)) return;
+  moveStick(event.clientX, event.clientY);
+});
+function endStick(event) {
+  if (stick.dataset.pid !== String(event.pointerId)) return;
+  delete stick.dataset.pid;
+  releaseStick();
+}
+stick.addEventListener("pointerup", endStick);
+stick.addEventListener("pointercancel", endStick);
 canvas.addEventListener("pointerdown", (event) => {
   if (!wantsTouch() || mode !== "play" || event.clientX < window.innerWidth * 0.45) return;
   lookId = event.pointerId;

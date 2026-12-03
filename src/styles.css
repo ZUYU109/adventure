@@ -267,40 +267,34 @@ h1 {
   pointer-events: none;
 }
 
-#pad,
+#stick,
 #btn-jump,
 #btn-talk {
   position: absolute;
   pointer-events: auto;
 }
 
-#pad {
-  left: calc(16px + env(safe-area-inset-left));
-  bottom: calc(16px + env(safe-area-inset-bottom));
-  width: 168px;
-  height: 168px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(3, 1fr);
-  pointer-events: none;
-}
-
-#pad button {
-  pointer-events: auto;
-  border: 1px solid rgba(244, 239, 232, 0.22);
-  border-radius: 16px;
-  background: rgba(14, 12, 11, 0.78);
-  color: #f3ece4;
-  font: inherit;
-  font-size: 22px;
+#stick {
+  left: calc(18px + env(safe-area-inset-left));
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  width: 148px;
+  height: 148px;
+  border: 1px solid rgba(244, 239, 232, 0.28);
+  border-radius: 50%;
+  background: rgba(14, 12, 11, 0.45);
   touch-action: none;
 }
 
-#pad button[data-move="y"][data-sign="1"] { grid-column: 2; grid-row: 1; }
-#pad button[data-move="x"][data-sign="-1"] { grid-column: 1; grid-row: 2; }
-#pad button[data-move="y"][data-sign="-1"] { grid-column: 2; grid-row: 3; }
-#pad button[data-move="x"][data-sign="1"] { grid-column: 3; grid-row: 2; }
-#pad button.held { background: #e7b7c6; color: #1a1614; }
+#stick span {
+  position: absolute;
+  left: 48px;
+  top: 48px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(231, 183, 198, 0.95);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+}
 
 #btn-jump,
 #btn-talk {
